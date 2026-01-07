@@ -1,5 +1,5 @@
 {
-  "name": "core-explorer",
+  "name": "dash-core-explorer",
   "version": "1.0.0",
   "description": "Dash core explorer",
   "main": "index.js",
