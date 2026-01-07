@@ -1,0 +1,12 @@
+{
+  "name": "core-explorer",
+  "version": "1.0.0",
+  "description": "Dash core explorer",
+  "main": "index.js",
+  "repository": "https://github.com/owl352/core-explorer",
+  "author": "owl352 <kokosinca123@gmail.com>",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ]
+}
