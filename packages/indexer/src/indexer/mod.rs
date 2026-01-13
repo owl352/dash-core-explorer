@@ -1,12 +1,14 @@
-mod process_block;
 mod index_block;
+mod process_block;
 
+use crate::processor::psql::PSQLProcessor;
+use dashcore_rpc::dashcore::Network;
+use dashcore_rpc::{Auth, Client};
 use std::cell::Cell;
 use std::env;
+use std::str::FromStr;
 use std::time::Duration;
-use dashcore_rpc::{Auth, Client};
 use tokio::time;
-use crate::processor::psql::PSQLProcessor;
 
 pub struct Indexer {
     processor: PSQLProcessor,
@@ -16,6 +18,15 @@ pub struct Indexer {
 
 impl Indexer {
     pub async fn new() -> Indexer {
+        let network: Network = Network::from_str(
+            env::var("NETWORK")
+                .unwrap_or("TESTNET".to_string())
+                .parse::<String>()
+                .expect("Failed to parse NETWORK env")
+                .as_str(),
+        )
+        .unwrap();
+
         let core_rpc_host: String = env::var("CORE_RPC_HOST")
             .expect("You've not set the CORE_RPC_HOST")
             .parse()
@@ -36,9 +47,10 @@ impl Indexer {
         let dashcore_rpc = Client::new(
             &format!("{}:{}", core_rpc_host, &core_rpc_port),
             Auth::UserPass(core_rpc_user, core_rpc_password),
-        ).unwrap();
+        )
+        .unwrap();
 
-        let processor = PSQLProcessor::new(dashcore_rpc);
+        let processor = PSQLProcessor::new(dashcore_rpc, network);
 
         let txs_to_skip_str = env::var("TXS_TO_SKIP").unwrap_or(String::from(""));
 

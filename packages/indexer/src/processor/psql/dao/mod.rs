@@ -1,7 +1,9 @@
+mod address;
 mod blocks;
+mod transaction;
 
-use std::env;
 use deadpool_postgres::{Config, ManagerConfig, Pool, RecyclingMethod, Runtime};
+use std::env;
 use tokio_postgres::NoTls;
 
 pub struct PostgresDAO {
@@ -33,6 +35,5 @@ impl PostgresDAO {
         let connection_pool = cfg.create_pool(Some(Runtime::Tokio1), NoTls).unwrap();
 
         PostgresDAO { connection_pool }
-
     }
 }

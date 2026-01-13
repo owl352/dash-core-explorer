@@ -1,11 +1,8 @@
 CREATE TABLE addresses (
     id SERIAL PRIMARY KEY,
     address varchar(35) not null,
-    balance int not null,
-    tx_count int not null,
-    sent int not null,
-    received int not null,
-    creation_height int not null references blocks(height)
+    creation_height int not null references blocks(height),
+    CONSTRAINT address_unique UNIQUE(address)
 );
 
 CREATE UNIQUE INDEX addresses_address ON addresses(address);

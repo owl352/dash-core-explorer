@@ -1,5 +1,5 @@
-use tokio::time::Interval;
 use crate::indexer::Indexer;
+use tokio::time::Interval;
 
 impl Indexer {
     pub async fn process_block(
@@ -8,6 +8,8 @@ impl Indexer {
         current_block_height: u32,
         interval: &mut Interval,
     ) {
+        println!("current_block_height: {}", current_block_height);
+
         if last_block_height > current_block_height {
             for block_height in current_block_height + 1..last_block_height + 1 {
                 loop {
@@ -17,7 +19,9 @@ impl Indexer {
                         Ok(_) => {
                             break;
                         }
-                        Err(err) => println!("{:?}", err),
+                        Err(e) => {
+                            println!("Error processing block: {}", e);
+                        }
                     }
 
                     interval.tick().await;
