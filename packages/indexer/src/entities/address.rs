@@ -34,14 +34,15 @@ impl AddressInfo {
         block_height: i32,
         network: Network,
     ) -> Option<AddressInfo> {
-        if script.is_p2pkh() || script.is_p2sh() || script.is_witness_program() {
+        // TODO: Withness script support
+        if script.is_p2pkh() || script.is_p2sh() {
             let address = Address::from_script(script, network);
 
             Some(AddressInfo {
                 address: address.unwrap().to_string(),
                 creation_height: block_height,
             })
-        } else if script.is_p2pk() {
+        }else if script.is_p2pk() {
             Some(AddressInfo {
                 address: Address::p2pkh(&script.p2pk_public_key().unwrap(), network).to_string(),
                 creation_height: block_height,
